@@ -69,6 +69,8 @@ let
               ++ map (pat: "--ignore-collisions ${pat}") finalAttrs.venvIgnoreCollisions
             );
           };
+
+          buildInputs = pkgsFinal.resolveVirtualEnv spec;
         });
 
       hooks = pkgsFinal.callPackage ./hooks { };
